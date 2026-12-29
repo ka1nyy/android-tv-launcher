@@ -1,0 +1,21 @@
+# Build output
+build/
+dist/
+__pycache__/
+*.pyc
+
+# Signing key: generated on the first build, never commit it
+keys/
+*.jks
+*.keystore
+
+# Third-party APKs you download yourself (see README)
+apps/
+
+# adb, if you unpack it here
+platform-tools/
+
+# Device reports written by tools/tv.py and tools/dns-watch.py
+reports/
+
+.DS_Store

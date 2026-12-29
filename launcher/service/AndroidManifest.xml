@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Standalone Service build (python3 build.py service -> dist/tv-service.apk): just the DiagnosticsActivity
+    screen, without the home screen or remote helper. Safe to sideload from USB first; it changes
+    nothing on the TV.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.hometv.door">
+
+    <!-- To list all installed packages, including hidden ones. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <!--
+        To serve the TV report to a computer on the LAN (DiagnosticsActivity): the app makes no outgoing
+        connections, it only answers requests while its screen is open.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The "Remove the fake YouTube" button: opens the standard system uninstall dialog. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- To check whether YouTube and TV Bro are installed (package visibility on Android 11+). -->
+    <queries>
+        <package android:name="com.google.android.youtube.tv" />
+        <package android:name="com.phlox.tvwebbrowser" />
+        <package android:name="com.android.vending" />
+    </queries>
+
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:banner="@drawable/banner"
+        android:icon="@drawable/icon"
+        android:label="@string/door_label"
+        android:theme="@style/Home">
+
+        <activity
+            android:name="com.hometv.shell.DiagnosticsActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density|fontScale|locale|layoutDirection"
+            android:exported="true"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
