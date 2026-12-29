@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Android TV Launcher: try the home screen in your browser</title>
+<meta name="description" content="A home screen for cheap Android TVs, drawn with 1,600 dots. This page runs its animation in your browser.">
+<meta name="theme-color" content="#06070b">
+<link rel="stylesheet" href="demo/demo.css">
+</head>
+<body>
+<main id="tv" tabindex="0" aria-label="Demo of the TV home screen. Use the arrow keys, Enter and Backspace.">
+  <canvas id="dots"></canvas>
+  <div id="home">
+    <div id="hint" aria-hidden="true"></div>
+    <div id="welcome"><p>Welcome <b>home</b></p><p id="date"></p></div>
+    <div id="clock"></div>
+    <div id="net">Wi-Fi · 192.168.1.50</div>
+    <div id="caret"></div>
+    <div id="list" role="listbox" aria-label="Apps"></div>
+    <div id="help"></div>
+    <div id="memory">412 MB free</div>
+  </div>
+  <div id="rest"><p>Welcome <b>home</b></p><i></i><p id="day"></p></div>
+  <div id="music">
+    <div id="haze"></div>
+    <div id="side">
+      <p id="from">AirPlay &nbsp;·&nbsp; iPhone</p>
+      <div id="cover"></div>
+      <h2>First Light</h2>
+      <p id="artist">Dune Radio</p>
+      <div id="bar"><i></i></div>
+      <p id="times"><span></span><span></span></p>
+    </div>
+    <div id="lyrics"><div></div></div>
+  </div>
+  <div id="notice" role="status"></div>
+</main>
+<footer>
+  <div id="remote">
+    <button data-key="ArrowUp" aria-label="Up">↑</button>
+    <button data-key="ArrowDown" aria-label="Down">↓</button>
+    <button data-key="Enter">OK</button>
+    <button data-key="Backspace">Back</button>
+  </div>
+  <p>The dots, their paths and the bass meter are the launcher's own, redrawn for the browser. Open Music and turn the sound on.</p>
+  <a href="https://github.com/ka1nyy/android-tv-launcher">Get it for your TV</a>
+</footer>
+<script type="module" src="demo/demo.js"></script>
+</body>
+</html>
