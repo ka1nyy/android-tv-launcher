@@ -1,0 +1,8 @@
+# Hostnames that dns-watch.py should block. One per line.
+# An entry blocks the hostname itself and everything ending with it:
+# example.com blocks both example.com and stat.example.com.
+#
+# The list is intentionally empty: fill it based on what the TV actually requests
+# (dns-watch.py writes its results to reports/dns-*.txt).
+#
+# Run with blocking:  python3 tools/dns-watch.py --block tools/blocklist.txt

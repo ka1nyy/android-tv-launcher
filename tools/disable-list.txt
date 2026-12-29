@@ -1,0 +1,8 @@
+# TV apps to disable (not uninstall).
+# One package name per line. Everything after # is a comment.
+#
+# The list is intentionally empty: disabling blindly can leave a TV
+# that does not boot. Fill it after running probe, using summary.md from the report.
+#
+# Apply:  python3 tools/tv.py disable <TV address>
+# Undo:   python3 tools/tv.py enable  <TV address>
